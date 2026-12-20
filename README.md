@@ -44,6 +44,28 @@ export default defineConfig({
 
 The plugin auto-registers its tooltip stylesheet — no changes to `customCss` needed.
 
+#### Astro 7
+
+Astro 7 no longer runs remark plugins by default, and this plugin is built on them. Until it supports Astro's new Markdown processor, install the previous one and select it:
+
+```sh
+pnpm add @astrojs/markdown-remark
+```
+
+```js
+// astro.config.mjs
+import { unified } from "@astrojs/markdown-remark";
+
+export default defineConfig({
+  markdown: { processor: unified() },
+  integrations: [
+    /* starlight(...) as above */
+  ],
+});
+```
+
+Without the package the build fails. With the package but without `processor`, the build passes and the glossary links are left broken.
+
 ### 2. Create `glossary.json` at your project root
 
 ```json
