@@ -60,7 +60,7 @@
   },
   "devDependencies": {
     "@astrojs/starlight": "^0.43.0",
-    "@types/node": "^20.0.0",
+    "@types/node": "^26.0.0",
     "astro": "^7.2.10",
     "typescript": "^5.6.0",
     "vitest": "^4.0.0"
